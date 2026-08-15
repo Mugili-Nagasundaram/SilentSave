@@ -1,0 +1,40 @@
+# Byte-compiled / Python execution caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+*.env
+
+# Machine Learning Models & Data (Ignore large binaries and datasets)
+ml_model/data/raw/*
+ml_model/data/processed/*
+ml_model/models/*.pkl
+ml_model/models/*.h5
+ml_model/models/*.onnx
+
+# Keep folder structures intact on Git even when files are ignored
+!ml_model/data/raw/.gitkeep
+!ml_model/data/processed/.gitkeep
+!ml_model/models/.gitkeep
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# C++ / Arduino Compiled Output
+*.hex
+*.elf
+*.bin
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor Files
+.vscode/
+.idea/

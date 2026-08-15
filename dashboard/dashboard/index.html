@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILENT SAVE - Patient Monitoring Dashboard</title>
+    <!-- Chart.js for real-time graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🫀 SILENT SAVE</h1>
+        <p>Real-Time Heart Attack Early Detection System</p>
+    </header>
+
+    <main class="container">
+        {% if error %}
+            <div class="alert error-alert">
+                <p><strong>Status:</strong> {{ error }}</p>
+            </div>
+        {% else %}
+            <!-- Risk Level Status Banner -->
+            <section class="risk-card {{ risk | lower }}-risk">
+                <h2>Current Risk Assessment</h2>
+                <div class="risk-badge">{{ risk }}</div>
+            </section>
+
+            <!-- Vitals Grid -->
+            <section class="vitals-grid">
+                <div class="vital-card">
+                    <h3>Heart Rate (HR)</h3>
+                    <p class="value">{{ hr }} <span class="unit">BPM</span></p>
+                </div>
+
+                <div class="vital-card">
+                    <h3>Respiration Rate (Resp)</h3>
+                    <p class="value">{{ resp }} <span class="unit">RPM</span></p>
+                </div>
+
+                <div class="vital-card">
+                    <h3>ECG Signal</h3>
+                    <p class="value">{{ ecg }} <span class="unit">mV</span></p>
+                </div>
+
+                <div class="vital-card">
+                    <h3>Body Temperature</h3>
+                    <p class="value">{{ temp }} <span class="unit">°C</span></p>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="chart-section">
+                <h2>Real-Time Vitals Visualization</h2>
+                <canvas id="vitalsChart"></canvas>
+            </section>
+        {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/chart_config.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
